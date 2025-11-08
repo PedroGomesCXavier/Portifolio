@@ -1,0 +1,199 @@
+
+:root{
+  --bg:#0b061b; --bg2:#160b33;             /* fundo roxo profundo */
+  --surface:#20104a; --surface2:#2a1461;   /* superfícies */
+  --ink:#efeaff; --muted:#c9baff;          /* textos */
+  --line:#4a3692;                          /* borda */
+  --violet:#7a3cff;                        /* roxo primário */
+  --cyan:#b884ff;                          /* roxo secundário (mantém gradientes existentes) */
+  --accent-warn:#ff8a54;                   /* avisos/erros (laranja coral) */
+  --lime:#c9ff5a;                          /* detalhe neon */
+  --glass:color-mix(in oklab, var(--surface) 85%, transparent);
+  --shadow:0 24px 60px rgba(9,4,40,.55);
+}
+html[data-theme="light"]{
+  --bg:#ede7ff; --bg2:#e3deff;
+  --surface:#f3efff; --surface2:#ece7ff;
+  --ink:#24124a; --muted:#5a4a95;
+  --line:#bdb0ef;
+  --violet:#6f3dff; --cyan:#c9a6ff;
+  --accent-warn:#ff9a62; --lime:#b9ff5a;
+  --glass:#ffffffb3; --shadow:0 18px 40px rgba(43,25,126,.15);
+}
+
+
+*{box-sizing:border-box}
+html,body{height:100%}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);
+  background:
+    radial-gradient(900px 600px at 120% -10%, color-mix(in oklab, var(--violet) 28%, transparent), transparent),
+    radial-gradient(800px 600px at -10% 120%, color-mix(in oklab, var(--violet) 18%, transparent), transparent),
+    linear-gradient(180deg,var(--bg),var(--bg2));
+  font-family:"Inter",system-ui,sans-serif; line-height:1.6; overflow-x:hidden;
+}
+
+.viewport{margin-left:92px; scroll-snap-type:y proximity}
+.section{min-height:100svh; display:grid; align-items:center; position:relative; padding:26px 0}
+.snap{scroll-snap-align:start}
+
+
+.rail{
+  position:fixed; left:0; top:0; bottom:0; width:92px; z-index:50;
+  background:linear-gradient(180deg, color-mix(in oklab, var(--surface) 70%, transparent), transparent);
+  border-right:1px solid var(--line); backdrop-filter:saturate(160%) blur(10px);
+  display:grid; grid-template-rows:auto 1fr auto; align-items:center; justify-items:center; padding:12px 0;
+}
+.monogram{
+  display:grid; place-items:center; width:58px; height:58px; border-radius:14px;
+  background:linear-gradient(135deg,var(--violet),var(--cyan)); color:#140b2a; font-family:"Space Grotesk"; font-weight:900; text-decoration:none;
+  border:1px solid color-mix(in oklab,var(--violet) 60%, var(--line));
+  box-shadow:var(--shadow);
+}
+.rail-nav{display:grid; gap:12px}
+.rail-nav a{
+  display:grid; place-items:center; width:12px; height:12px; border-radius:999px; text-decoration:none; color:var(--ink);
+  position:relative; opacity:.7;
+}
+.rail-nav a:hover, .rail-nav a.active{opacity:1}
+.rail-nav a::after{
+  content:attr(data-tip); position:absolute; left:18px; padding:6px 8px; border-radius:8px; font-size:.78rem;
+  background:var(--surface2); border:1px solid var(--line); color:var(--ink); opacity:0; transform:translateX(-4px);
+  transition:.18s ease; pointer-events:none; white-space:nowrap;
+}
+.rail-nav a:hover::after{opacity:1; transform:none}
+.rail-actions{display:grid; gap:10px}
+.toggle{display:grid; place-items:center; width:44px; height:44px; border-radius:12px; border:1px solid var(--line); background:var(--surface2); cursor:pointer}
+.toggle svg{width:20px; height:20px}
+
+
+.topbar{
+  display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 24px;
+  border-bottom:1px solid var(--line); backdrop-filter:saturate(140%) blur(8px);
+  background:linear-gradient(180deg, color-mix(in oklab,var(--surface) 60%, transparent), transparent);
+}
+.who h1{margin:0; font-family:"Space Grotesk"; font-size:clamp(1.8rem,1rem + 3.4vw,3.6rem); letter-spacing:-.02em}
+.who .thin{font-weight:400; opacity:.8}
+.tagline{margin:.2rem 0 0; color:var(--muted); font-weight:700}
+.links{display:flex; flex-wrap:wrap; gap:10px}
+.chip{border:1px solid var(--line); background:var(--surface2); padding:8px 12px; border-radius:10px; color:var(--ink); text-decoration:none}
+.chip:hover{background:linear-gradient(135deg,var(--violet),var(--cyan)); color:#130b2e; border-color:color-mix(in oklab,var(--violet) 60%,var(--line))}
+
+
+.hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:28px; padding:28px 24px}
+.headline{font-family:"Space Grotesk"; font-size:clamp(1.6rem,1rem + 2.2vw,2.6rem); margin:.2rem 0 8px}
+.accent{background:linear-gradient(90deg,var(--violet),var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.lead{color:var(--muted); max-width:65ch}
+.cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px}
+.btn{position:relative; display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:14px; border:1px solid var(--line);
+  transition:transform .06s ease, background .2s ease; backdrop-filter:saturate(140%) blur(8px); text-decoration:none; color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,var(--violet),var(--cyan)); color:#140b2a; border-color:color-mix(in oklab,var(--violet) 60%, var(--line))}
+.btn-ghost{background:var(--surface2)}
+.ripple{overflow:hidden; border-radius:inherit}
+
+
+.portrait{
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:var(--glass);
+  padding:14px;
+  box-shadow:var(--shadow);
+}
+.portrait .frame{
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  outline:1px solid color-mix(in oklab, var(--violet) 50%, var(--line));
+  box-shadow:0 10px 28px color-mix(in oklab, var(--violet) 25%, transparent);
+}
+.portrait img{
+  display:block;
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+}
+.portrait .frame::before{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    linear-gradient(135deg, color-mix(in oklab, var(--violet) 12%, transparent), transparent 40%),
+    linear-gradient(225deg, color-mix(in oklab, var(--cyan) 12%, transparent), transparent 40%);
+  mix-blend-mode:overlay; opacity:.35; pointer-events:none;
+}
+.portrait .scanline{
+  position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg, transparent 30%,
+            color-mix(in oklab, var(--violet) 24%, transparent) 50%,
+            transparent 70%);
+  animation:scan 4s linear infinite;
+}
+@keyframes scan{ from{transform:translateY(-100%)} to{transform:translateY(100%)} }
+.portrait figcaption{margin-top:10px; color:var(--muted); font-weight:700}
+
+
+.wrap{width:min(1100px,92%); margin:0 auto}
+.label{font-family:"Space Grotesk"; letter-spacing:.02em; margin:0 0 10px}
+.about-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:18px}
+.card{border:1px solid var(--line); border-radius:18px; background:var(--glass); padding:18px; box-shadow:var(--shadow)}
+.facts{list-style:none; margin:0; display:grid; gap:10px}
+
+/* Habilidades */
+.capsules{display:grid; grid-template-columns:repeat(12,1fr); gap:14px; margin:14px 0 18px}
+.cap{grid-column:span 3; display:flex; align-items:center; gap:10px; padding:14px 16px; border-radius:14px;
+  border:1px solid var(--line); background:linear-gradient(180deg, color-mix(in oklab,var(--surface) 90%, transparent), var(--surface2));
+  transform:skewX(-8deg); position:relative; box-shadow:var(--shadow)}
+.cap .ico{font-weight:900; padding:4px 10px; border-radius:10px; color:#120b2e;
+  background:linear-gradient(135deg,var(--violet),var(--cyan)); border:1px solid color-mix(in oklab,var(--violet) 60%,var(--line))}
+.cap::after{content:attr(data-tip); position:absolute; bottom:108%; left:14px; opacity:0; transform:translateY(4px);
+  background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:8px 10px; font-size:.9rem; transition:.18s ease}
+.cap:hover::after{opacity:1; transform:none}
+.muted{color:var(--muted)}
+.bars{display:grid; gap:10px}
+.bar-item{display:grid; grid-template-columns:120px 1fr; align-items:center; gap:12px}
+.bar{height:10px; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:color-mix(in oklab,var(--surface) 72%, var(--ink))}
+.bar>i{display:block; height:100%; width:var(--p); background:linear-gradient(90deg,var(--violet),var(--cyan))}
+
+/* Projetos */
+.cards{display:grid; grid-template-columns:repeat(12,1fr); gap:18px}
+.proj{grid-column:span 6}
+.thumb{height:170px; border-radius:14px; border:1px dashed var(--line); margin-bottom:10px}
+.holo{
+  background:
+    linear-gradient(135deg, color-mix(in oklab,var(--violet) 22%, transparent), color-mix(in oklab,var(--cyan) 22%, transparent)),
+    repeating-conic-gradient(from 0deg, color-mix(in oklab,var(--surface) 78%, transparent) 0 8deg, transparent 8deg 16deg)
+}
+
+/* Formulário */
+.form-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.form-grid .full{grid-column:1 / -1}
+.input-floating{position:relative; background:linear-gradient(180deg, color-mix(in oklab,var(--surface) 88%, transparent), var(--surface2));
+  border:1px solid var(--line); border-radius:14px; padding:18px 14px 10px; box-shadow:var(--shadow)}
+.input-floating input,.input-floating textarea{width:100%; border:0; outline:0; background:transparent; color:var(--ink); font:inherit}
+.input-floating label{position:absolute; left:16px; top:18px; color:var(--muted); transition:all .18s ease; padding:0 6px}
+.input-floating input:focus + label,
+.input-floating textarea:focus + label,
+.input-floating input:not(:placeholder-shown) + label,
+.input-floating textarea:not(:placeholder-shown) + label{
+  top:-8px; left:10px; font-size:.78rem; font-weight:800; color:var(--cyan); background:var(--bg); border-radius:8px
+}
+.input-floating .count{position:absolute; right:12px; bottom:8px}
+.input-floating .error{display:none; margin-top:8px; color:var(--accent-warn); font-weight:800; font-size:.9rem}
+.btn-loader{display:none; width:16px; height:16px; border-radius:50%; border:2px solid currentColor; border-top-color:transparent; animation:spin .8s linear infinite; margin-left:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+
+.foot{padding:22px 24px; border-top:1px solid var(--line); color:var(--muted)}
+
+
+.reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease}
+.reveal.is-visible{opacity:1; transform:none}
+.tilt{will-change:transform; transform-style:preserve-3d}
+
+@media (max-width:1100px){ .hero-grid{grid-template-columns:1fr} }
+@media (max-width:900px){ .cards .proj{grid-column:span 12} }
+@media (max-width:780px){
+  .about-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+}

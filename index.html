@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pedro Gomes — Portfólio</title>
+  <meta name="description" content="Pedro Gomes Cavanelas Xavier — C#, HTML, CSS e MySQL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <aside class="rail">
+    <a href="#intro" class="monogram" aria-label="Topo">PGX</a>
+    <nav class="rail-nav">
+      <a href="#intro" data-tip="Início">●</a>
+      <a href="#about" data-tip="Sobre">●</a>
+      <a href="#skills" data-tip="Habilidades">●</a>
+      <a href="#projects" data-tip="Projetos">●</a>
+      <a href="#contact" data-tip="Contato">●</a>
+    </nav>
+    <div class="rail-actions">
+      <button id="themeToggle" class="toggle" aria-label="Alternar tema">
+        <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <svg id="iconMoon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+ 
+  <main class="viewport">
+    
+    <section id="intro" class="section snap">
+      <header class="topbar">
+        <div class="who">
+          <h1><span class="thin">Pedro</span> Gomes</h1>
+          <p class="tagline">C# · HTML · CSS · MySQL — <b id="typing"></b></p>
+        </div>
+        <div class="links">
+          
+          <a class="chip" href="https://github.com/PedroGomesCXavier" target="_blank" rel="noopener">GitHub</a>
+          <a class="chip" href="https://www.linkedin.com/in/pedro-xavier-b0b138365" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="chip" href="https://www.instagram.com/pedro.xvrr" target="_blank" rel="noopener">Instagram</a>
+          <a class="chip" href="mailto:pedrogomescxavier@gmail.com">E-mail</a>
+          <a class="chip" href="https://wa.me/5531996715194" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </header>
+
+      <div class="hero-grid">
+        <div class="intro-copy reveal">
+          <h2 class="headline">
+            Crio interfaces limpas e conecto com dados usando
+            <span class="accent">C#</span> e <span class="accent">MySQL</span>.
+          </h2>
+          <p class="lead">
+            Código claro, responsivo e focado em experiência. Do layout ao banco,
+            tudo alinhado para funcionar bonito e rápido.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary ripple" href="#projects">Ver projetos</a>
+            <a class="btn btn-ghost ripple" href="#contact">Contato</a>
+          </div>
+        </div>
+
+        
+        <figure class="portrait tilt reveal" aria-label="Foto do Pedro">
+          <div class="frame">
+            
+            <img src="ImagemMinha.jpg" alt="Pedro Gomes Cavanelas Xavier" />
+            <span class="scanline" aria-hidden="true"></span>
+          </div>
+          <figcaption>Disponível para oportunidades</figcaption>
+        </figure>
+      </div>
+    </section>
+
+   
+    <section id="about" class="section snap">
+      <div class="wrap reveal">
+        <h2 class="label">// Sobre mim</h2>
+        <div class="about-grid">
+          <div class="card">
+            <p>
+              Sou <strong>Pedro Gomes Cavanelas Xavier</strong>, desenvolvedor em formação.
+              Estudo e pratico <strong>C#</strong>, <strong>HTML</strong>, <strong>CSS</strong> e <strong>MySQL</strong>.
+              Busco unir boa modelagem de dados com interfaces objetivas para entregar
+              experiências fluidas em qualquer tela.
+            </p>
+            <p>Disponível para oportunidades e projetos acadêmicos.</p>
+          </div>
+          <ul class="facts card">
+            <li><b>Foco:</b> UI responsiva + dados consistentes</li>
+            <li><b>Stack:</b> C#, HTML, CSS, MySQL</li>
+            <li><b>Objetivo:</b> evoluir em back e integração com front</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="skills" class="section snap">
+      <div class="wrap reveal">
+        <h2 class="label">// Habilidades</h2>
+        <p class="muted">Stack atual e o que está estudando.</p>
+
+        <div class="capsules">
+          <div class="cap tilt" data-tip="Orientação a objetos, fundamentos e boas práticas.">
+            <span class="ico">#</span><span>C#</span>
+          </div>
+          <div class="cap tilt" data-tip="HTML semântico e acessibilidade.">
+            <span class="ico">&lt;/&gt;</span><span>HTML</span>
+          </div>
+          <div class="cap tilt" data-tip="CSS moderno: grid, flex e animações.">
+            <span class="ico">{ }</span><span>CSS</span>
+          </div>
+          <div class="cap tilt" data-tip="Modelagem, consultas e integração.">
+            <span class="ico">DB</span><span>MySQL</span>
+          </div>
+        </div>
+
+        <div class="bars">
+          <div class="bar-item"><span>C#</span><div class="bar"><i style="--p:75%"></i></div></div>
+          <div class="bar-item"><span>HTML</span><div class="bar"><i style="--p:90%"></i></div></div>
+          <div class="bar-item"><span>CSS</span><div class="bar"><i style="--p:86%"></i></div></div>
+          <div class="bar-item"><span>MySQL</span><div class="bar"><i style="--p:80%"></i></div></div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="projects" class="section snap">
+      <div class="wrap reveal">
+        <h2 class="label">// Projetos</h2>
+        <p class="muted">Em breve os primeiros cases 🙂</p>
+
+        <div class="cards">
+          <article class="proj card tilt">
+            <div class="thumb holo"></div>
+            <h3>CRUD — Em breve</h3>
+            <p>Cadastro/edição/exclusão com persistência em MySQL.</p>
+            <div class="actions">
+              <a class="btn btn-ghost ripple" href="#" data-open-modal="1">Detalhes</a>
+              <a class="btn btn-primary ripple" href="#" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <article class="proj card tilt">
+            <div class="thumb holo"></div>
+            <h3>Landing — Em breve</h3>
+            <p>Página responsiva com SEO básico e medição de eventos.</p>
+            <div class="actions">
+              <a class="btn btn-ghost ripple" href="#" data-open-modal="2">Detalhes</a>
+              <a class="btn btn-primary ripple" href="#" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+   
+    <section id="contact" class="section snap">
+      <div class="wrap reveal">
+        <h2 class="label">// Contato</h2>
+        <p class="muted">Formulário com rótulo flutuante, máscara e validação.</p>
+
+        <form id="contactForm" novalidate class="form-grid">
+          <div class="input-floating">
+            <input id="nome" name="nome" type="text" minlength="2" required placeholder=" " />
+            <label for="nome">Nome</label>
+            <span class="error" id="err-nome">Digite ao menos 2 caracteres.</span>
+          </div>
+
+          <div class="input-floating">
+            <input id="email" name="email" type="email" required placeholder=" " />
+            <label for="email">Email</label>
+            <span class="error" id="err-email">Informe um e-mail válido.</span>
+          </div>
+
+          <div class="input-floating">
+            <input id="telefone" name="telefone" type="tel" required placeholder=" " />
+            <label for="telefone">Telefone (WhatsApp)</label>
+            <span class="error" id="err-telefone">Telefone inválido.</span>
+          </div>
+
+          <div class="input-floating full">
+            <textarea id="mensagem" name="mensagem" rows="6" minlength="10" maxlength="300" required placeholder=" "></textarea>
+            <label for="mensagem">Mensagem</label>
+            <small class="muted count"><span id="count">0</span>/300</small>
+            <span class="error" id="err-mensagem">Escreva pelo menos 10 caracteres.</span>
+          </div>
+
+          <div class="cta-row full">
+            <button class="btn btn-primary ripple" id="submitBtn" type="submit">
+              <span class="btn-label">Enviar</span>
+              <span class="btn-loader" aria-hidden="true"></span>
+            </button>
+            <span class="chip">ou fale no <a href="#" target="_blank" rel="noopener">WhatsApp</a></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <small>© <span id="year"></span> Pedro Gomes — Portfólio</small>
+    </footer>
+  </main>
+
+  
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-header">
+        <button class="close ripple" id="modalClose" aria-label="Fechar modal">Fechar ✕</button>
+      </header>
+      <h3 id="modalTitle">Título</h3>
+      <p id="modalBody">Descrição do projeto.</p>
+    </div>
+  </div>
+
+  <script src="scripts.js" defer></script>
+</body>
+</html>
